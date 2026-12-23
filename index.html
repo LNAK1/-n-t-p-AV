@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>English 7 • Final Review</title>
+<style>
+:root{--bg:#f4f6fc;--ink:#18223b;--muted:#69758f;--blue:#536dfe;--line:#e5e9f3;--green:#159b70;--red:#e05260}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink)}
+header{background:linear-gradient(120deg,#263a8b,#647cff);color:white;padding:28px 20px 64px}
+.top{max-width:1050px;margin:auto}.tag{font-size:12px;letter-spacing:1.5px;font-weight:800;opacity:.8}.hero{font-size:clamp(27px,5vw,42px);font-weight:850;margin:10px 0}.sub{opacity:.88}
+main{max-width:1050px;margin:-38px auto 50px;padding:0 16px}.layout{display:grid;grid-template-columns:260px 1fr;gap:18px}
+.panel,.quiz{background:white;border:1px solid var(--line);border-radius:20px;box-shadow:0 12px 35px #263a8b0d}
+.panel{padding:18px;height:max-content}.panel h3{margin:4px 0 14px}.testbtn{display:block;width:100%;text-align:left;border:0;background:#f4f6fc;padding:13px 14px;border-radius:12px;margin:8px 0;color:var(--ink);font-weight:700;cursor:pointer}.testbtn.active{background:#e9edff;color:#3d55d9}.note{font-size:12px;color:var(--muted);line-height:1.5;margin-top:16px}
+.quiz{padding:clamp(17px,3vw,30px)}.quizhead{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}.eyebrow{font-size:12px;color:var(--blue);font-weight:800;letter-spacing:1px}.scorepill{background:#eff2ff;color:#4058d6;border-radius:30px;padding:8px 12px;font-weight:800;font-size:13px}
+.progress{height:7px;background:#edf0f7;border-radius:20px;margin:18px 0 25px;overflow:hidden}.bar{height:100%;width:0;background:var(--blue);transition:.2s}
+.section{font-size:12px;text-transform:uppercase;letter-spacing:1px;color:var(--muted);font-weight:800;margin:24px 0 10px}.q{padding:17px 0;border-bottom:1px solid var(--line)}.q:last-child{border:0}.qtitle{font-weight:750;line-height:1.5;margin-bottom:12px}.num{color:var(--blue);margin-right:6px}.opts{display:grid;grid-template-columns:1fr 1fr;gap:9px}.opt{border:1px solid var(--line);border-radius:11px;padding:11px 12px;cursor:pointer;text-align:left;background:white;color:var(--ink);font:inherit;transition:.15s}.opt:hover{border-color:#aab6ff;background:#fafaff}.opt.selected{border:1.5px solid var(--blue);background:#eef1ff}.opt.correct{border-color:var(--green);background:#eaf8f2}.opt.wrong{border-color:var(--red);background:#fff0f1}.feedback{font-size:13px;margin-top:8px;color:var(--muted);min-height:18px}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px}.primary,.secondary{border:0;border-radius:12px;padding:13px 18px;font-weight:800;cursor:pointer;font:inherit}.primary{background:var(--blue);color:white}.secondary{background:#eef1f8;color:var(--ink)}.result{display:none;margin-top:20px;padding:18px;border-radius:14px;background:#f2f5ff}.result strong{font-size:25px}.small{font-size:13px;color:var(--muted)}
+@media(max-width:760px){.layout{grid-template-columns:1fr}.panel{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.panel h3{width:100%}.testbtn{width:auto;flex:1;text-align:center;margin:0}.note{width:100%}.opts{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><div class="top"><div class="tag">BÌNH TRỊ ĐÔNG B SECONDARY SCHOOL</div><div class="hero">English 7 · Final Review</div><div class="sub">Ôn tập cuối học kì 1 • Trắc nghiệm & Đúng / Sai</div></div></header>
+<main><div class="layout">
+<aside class="panel"><h3>Chọn đề ôn tập</h3><button class="testbtn active" data-test="0">Practice Test 1</button><button class="testbtn" data-test="1">Practice Test 2</button><button class="testbtn" data-test="2">Practice Test 3</button><button class="testbtn" data-test="3">Practice Test 4</button><div class="note">Chọn đáp án cho từng câu, sau đó nhấn <b>Nộp bài</b> để xem điểm và đáp án đúng. Bạn có thể làm lại không giới hạn.</div></aside>
+<section class="quiz"><div class="quizhead"><div><div class="eyebrow">PRACTICE MODE</div><h2 id="testTitle" style="margin:5px 0">Practice Test 1</h2></div><div class="scorepill" id="counter">0 / 0 câu đã làm</div></div><div class="progress"><div class="bar" id="bar"></div></div><div id="questions"></div><div class="actions"><button class="primary" id="submit">Nộp bài & xem kết quả</button><button class="secondary" id="reset">Làm lại đề</button></div><div class="result" id="result"></div></section>
+</div></main>
+<script>
+const tests = [
+{title:"Practice Test 1", groups:[
+["Trắc nghiệm",[
+["Which word has the underlined part pronounced differently?",["lot","pot","pork","fond"],2],
+["Which word has the underlined part pronounced differently?",["measure","pleasure","pension","vision"],2],
+["Which word has a different stress pattern?",["fantastic","instrument","gallery","festival"],0],
+["Which word has a different stress pattern?",["perform","prefer","artist","compose"],2],
+["It’s different ___ the book.",["as","from","with","on"],1],
+["They danced ___ stage.",["next","in","of","on"],3],
+["There’s ___ chili in it.",["a lot of","many","a few","any"],0],
+["I think it is ___ the city choir.",["as good than","as good like","as good as","so good than"],2],
+["They invited a ___.",["painter","composer","dancer","photographer"],1],
+["“L” stands for ___.",["kilograms","grams","metres","litres"],3],
+["“tbsp” means one ___.",["tablespoon","teaspoon","carton","kilogram"],0],
+["___ eggs do we need?",["How long","How much","How many","How often"],2],
+["“I’d like to order lunch, please.” — ___",["I eat lunch at noon.","The soup is hot.","I had noodles yesterday.","What would you like?"],3],
+["“Which do you prefer, painting or photography?” — ___",["I prefer photography.","The exhibition opens at nine.","The camera is on the desk.","Yes, it is."],0],
+["What is the main idea of the passage about volunteering?",["The history of volunteer clubs","The difficulties of volunteering","The benefits of volunteer work","The rules of volunteer organizations"],2],
+["Teenagers who volunteer regularly may ___.",["handle new situations better","never face problems","stop studying","only work alone"],0],
+["Choose the best word: Students can buy ___ kinds of snacks.",["different","same","difficult","heavy"],0],
+["You should not drink too ___ sweet soda.",["many","little","few","much"],3],
+["You can ___ the table before dinner.",["clean","set","cook","buy"],1],
+["Eating vegetables helps you stay ___.",["healthy","health","healthily","unhealthy"],0],
+["___, students should eat balanced meals.",["Because","Although","Therefore","But"],2],
+["Exercise helps you keep ___.",["fitly","fit","fitness","unfitted"],1]
+]],
+["Đúng / Sai",[
+["A lot of attendants join in volunteer work nowadays.",true],
+["Volunteer work doesn’t bring any benefits to adolescents.",false],
+["Adolescents can develop social skills when they join the army.",false],
+["People doing volunteer work will be taught how to work in a team.",true]
+]]]},
+{title:"Practice Test 2",groups:[
+["Trắc nghiệm",[
+["Which word has the underlined part pronounced differently?",["affected","avoided","picked","donated"],2],
+["Which word has the underlined part pronounced differently?",["prefer","perform","painter","concert"],1],
+["Which word has a different stress pattern?",["omelette","compose","music","pancake"],1],
+["Which word has a different stress pattern?",["kilogram","tablespoon","mineral","performance"],3],
+["We sent books ___ children in a nearby village.",["at","on","of","to"],3],
+["They’re ___ the fridge.",["in","to","of","between"],0],
+["There’s ___ bread on the table.",["a few","many","some","any"],2],
+["It looks ___ a big drum.",["as","like","than","different"],1],
+["We will ___ a short play.",["draw","paint","listen","perform"],3],
+["A ___ of tuna.",["tin","loaf","slice","carton"],0],
+["She bought a ___ of chocolate.",["bottle","bowl","bar","cup"],2],
+["___ sugar is left in the jar?",["How many","How much","How far","How often"],1],
+["“Would you like some more rice?” — ___",["Rice grows well here.","I bought it yesterday.","It’s on the shelf.","Yes, please. Just a little."],3],
+["“Do you enjoy rock music?” — ___",["Yes, I do. It’s exciting.","They’re in the music room.","I bought it last week.","It starts at seven."],0],
+["What is the main idea of the water puppetry passage?",["Modern Vietnamese music","Water puppetry as a traditional art form","Famous artists in Northern Vietnam","Making wooden instruments"],1],
+["A water puppet performance suggests that ___.",["only one person is needed","it has no music","puppeteers and musicians work together","puppeteers stand in front of the screen"],2],
+["Pho is one of many local ___.",["drinks","dishes","fruits","sweets"],1],
+["Pour hot broth over ___.",["them","it","him","us"],0],
+["Add a little chili sauce to make it ___.",["boil","fry","spicy","bake"],2],
+["Pho is not only tasty ___ also full of nutrients.",["or","but","so","because"],1],
+["Chicken pho is a good choice ___ you want a lighter meal.",["when","although","unless","so"],0],
+["Hot pho makes people feel ___.",["cold","tired","warm","hungry"],2]
+]],
+["Đúng / Sai",[
+["Water puppetry originated in Northern Vietnam in the 11th century.",true],
+["In the past, water puppetry was performed only during dry seasons.",false],
+["The puppets used in the shows are made of plastic.",false],
+["Water puppet shows depict historical legends and everyday village life.",true]
+]]]},
+{title:"Practice Test 3",groups:[
+["Trắc nghiệm",[
+["Which word has the underlined part pronounced differently?",["recycled","littered","volunteered","talented"],3],
+["Which word has the underlined part pronounced differently?",["nation","question","tradition","education"],1],
+["Which word has a different stress pattern?",["control","puppet","normal","noodles"],0],
+["Which word has a different stress pattern?",["artistic","fantastic","museum","violin"],0],
+["We went ___ a nursing home.",["at","on","to","of"],2],
+["I watched it ___ TV.",["to","on","of","at"],1],
+["Do we have ___ cooking oil?",["many","a few","an","any"],3],
+["Your picture is ___ mine.",["like","as","than","from"],0],
+["I’ll ___ a picture of our school.",["perform","play","draw","sing"],2],
+["He bought a ___ of water.",["bowl","bottle","slice","loaf"],1],
+["One ___ of toast.",["carton","bottle","litre","slice"],3],
+["___ flour is in this bag?",["How much","How many","How often","How long"],0],
+["“Would you like some lemonade?” — ___",["Yes, it is.","It’s in the fridge.","No, thanks. I’m not thirsty.","I made it this morning."],2],
+["“What kind of music do you like best?” — ___",["The band is on stage.","I like classical music best.","I play it at weekends.","It’s a new instrument."],1],
+["What is the main idea of the passage?",["How to cook rice","The history and popularity of com tam","Why people prefer long-grain rice","The most expensive restaurants"],1],
+["What can we infer about com tam today?",["It is enjoyed by people from different backgrounds.","Only working-class families eat it.","It is no longer available in Saigon.","It is always served without vegetables."],0],
+["Puppeteers ___ the wooden puppets with bamboo rods.",["control","destroy","pollute","are"],0],
+["The show has traditional musical ___.",["equipment","tools","instruments","devices"],2],
+["Water puppetry is very ___ with tourists.",["famous","popular","interested","fond"],1],
+["If you visit Ha Noi, you ___ miss a performance.",["will","must","can","shouldn’t"],3],
+["An experience ___ showcases Vietnamese heritage.",["who","which","where","whose"],1],
+["The audience feels ___ and inspired.",["excited","exciting","excite","excitement"],0]
+]],
+["Đúng / Sai",[
+["Broken rice was once a cheap food for poor families in Vietnam.",true],
+["Today, many people like broken rice because of its special flavour and texture.",true],
+["A traditional broken rice dish is usually served without vegetables or fish sauce.",false],
+["Com tam is no longer a favourite dish in Saigon.",false]
+]]]},
+{title:"Practice Test 4",groups:[
+["Trắc nghiệm",[
+["Which word has the underlined part pronounced differently?",["morning","forget","pork","fork"],1],
+["Which word has the underlined part pronounced differently?",["television","decision","conclusion","mansion"],3],
+["Which word has a different stress pattern?",["spaghetti","puppetry","tomato","exhibit"],3],
+["Which word has a different stress pattern?",["instrumental","ingredient","variety","particular"],2],
+["I usually listen to music ___ home.",["at","in","on","to"],0],
+["It sounds the same ___ the original.",["with","from","as","like"],2],
+["There are ___ cherry tomatoes.",["a little","some","much","an"],1],
+["The first is ___ the second. (Both are 60 minutes.)",["as long than","longer than","shorter than","as long as"],3],
+["The ___ played the violin and drums.",["musicians","writers","painters","actors"],0],
+["A ___ of rice weighing five kilos.",["teaspoon","bottle","bag","slice"],2],
+["A ___ of six eggs.",["loaf","carton","bottle","bar"],1],
+["___ oranges do you need?",["How far","How long","How much","How many"],3],
+["“Can I have a glass of apple juice?” — ___",["Of course. Here you are.","I like apples, too.","Juice comes from fruit.","I drink juice at home."],0],
+["“What did you think of the school play?” — ___",["It started at seven.","I watched it with Mai.","I thought it was funny.","The tickets were free."],2],
+["What is the main idea of the passage?",["Why students eat at school","Why family dinners are important in Viet Nam","How to cook traditional dishes","Differences between lunch and breakfast"],1],
+["What can we infer about dinner in busy families?",["Everyone eats at the office","They rarely talk at dinner","It may be easier to eat together at dinner than lunch","Children always prepare it"],2],
+["Students can buy ___ kinds of snacks.",["typical","different","traditional","past"],2],
+["Practising every day is ___ listening to my favourite songs.",["as enjoyable like","as enjoyable as","as enjoyable","enjoyable"],1],
+["I hope to perform my favourite ___ on the piano.",["music","lyric","play","song"],3],
+["We use many things ___ watercolors, pastels, and clay.",["similar","like","such","same"],1],
+["Everyone’s ___ ideas.",["creative","strange","simple","difficult"],0],
+["I can ___ myself freely.",["exhibit","showcase","grow","express"],3]
+]],
+["Đúng / Sai",[
+["Family meals are one of the unique cultural features in Vietnam.",true],
+["Many parents in big cities have a lot of free time during the day.",false],
+["Lunch is the most important meal for most Vietnamese families.",false],
+["Having dinner together helps family members become closer.",true]
+]]]}
+];
+let current=0, submitted=false;
+const $=s=>document.querySelector(s);
+function render(){
+ submitted=false;$("#testTitle").textContent=tests[current].title;$("#result").style.display="none";
+ document.querySelectorAll(".testbtn").forEach(b=>b.classList.toggle("active",+b.dataset.test===current));
+ const root=$("#questions");root.innerHTML="";let n=0;
+ tests[current].groups.forEach(([heading,items])=>{
+  const h=document.createElement("div");h.className="section";h.textContent=heading;root.append(h);
+  items.forEach((item,i)=>{n++;const q=document.createElement("div");q.className="q";q.dataset.answer=item[2]??(item[1]?"true":"false");q.dataset.kind=item[2]!==undefined?"mc":"tf";
+   const title=document.createElement("div");title.className="qtitle";title.innerHTML=`<span class="num">${n}.</span>${item[0]}`;q.append(title);
+   const opts=document.createElement("div");opts.className="opts";
+   (q.dataset.kind==="mc"?item[1]:["TRUE","FALSE"]).forEach((v,j)=>{const b=document.createElement("button");b.className="opt";b.textContent=q.dataset.kind==="mc"?`${"ABCD"[j]}. ${v}`:v;b.onclick=()=>{if(submitted)return;opts.querySelectorAll("button").forEach(x=>x.classList.remove("selected"));b.classList.add("selected");q.dataset.choice=q.dataset.kind==="mc"?j:(j===0?"true":"false");updateProgress()};opts.append(b)});
+   q.append(opts);const f=document.createElement("div");f.className="feedback";q.append(f);root.append(q);
+  });
+ });
+ updateProgress();
+}
+function updateProgress(){const qs=[...document.querySelectorAll(".q")],done=qs.filter(q=>q.dataset.choice!==undefined).length;$("#counter").textContent=`${done} / ${qs.length} câu đã làm`;$("#bar").style.width=(done/qs.length*100)+"%"}
+document.querySelectorAll(".testbtn").forEach(b=>b.onclick=()=>{current=+b.dataset.test;render()});
+$("#submit").onclick=()=>{const qs=[...document.querySelectorAll(".q")];let score=0,answered=0;qs.forEach(q=>{const ok=q.dataset.choice!==undefined&&q.dataset.choice===q.dataset.answer;if(q.dataset.choice!==undefined)answered++;if(ok)score++;const buttons=q.querySelectorAll(".opt");buttons.forEach((b,i)=>{const val=q.dataset.kind==="mc"?String(i):(i===0?"true":"false");if(val===q.dataset.answer)b.classList.add("correct");else if(val===q.dataset.choice)b.classList.add("wrong")});q.querySelector(".feedback").textContent=q.dataset.choice===undefined?"Chưa trả lời":(ok?"✓ Chính xác":"Đáp án đúng: "+(q.dataset.kind==="mc"?"ABCD"[+q.dataset.answer]:(q.dataset.answer==="true"?"TRUE":"FALSE")));});submitted=true;const r=$("#result");r.style.display="block";r.innerHTML=`<div class="small">KẾT QUẢ CỦA BẠN</div><strong>${score} / ${qs.length}</strong><p>Bạn đã trả lời ${answered}/${qs.length} câu. ${score===qs.length?"Xuất sắc!": "Hãy xem lại các câu sai và thử lại nhé."}</p>`;r.scrollIntoView({behavior:"smooth",block:"nearest"})};
+$("#reset").onclick=render;
+render();
+</script>
+</body></html>
